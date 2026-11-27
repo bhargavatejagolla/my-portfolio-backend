@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap, School } from 'lucide-react';
 import PixelTransition from './PixelTransition';
 import BorderGlow from './BorderGlow';
@@ -13,6 +14,13 @@ export default function Education() {
 
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {/* B.Tech */}
+        <motion.div
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full h-full"
+        >
         <BorderGlow
           edgeSensitivity={30}
           glowColor="150 70 60"
@@ -56,8 +64,16 @@ export default function Education() {
             }
           />
         </BorderGlow>
+        </motion.div>
 
         {/* Intermediate */}
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full h-full"
+        >
         <BorderGlow
           edgeSensitivity={30}
           glowColor="200 70 60"
@@ -101,6 +117,7 @@ export default function Education() {
             }
           />
         </BorderGlow>
+        </motion.div>
       </div>
     </section>
   );

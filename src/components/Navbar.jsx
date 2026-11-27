@@ -1,11 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import GooeyNav from './GooeyNav';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Menu, X, Command } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-export default function Navbar() {
+export default function Navbar({ onOpenCommandPalette }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const items = [
     { label: "Home", href: "#hero" },
@@ -19,12 +27,18 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 glass-panel border-b-0 border-x-0 rounded-none bg-background/40 px-6 py-2 flex justify-between items-center backdrop-blur-md">
-        <div className="text-xl font-black tracking-tighter">
+      <nav
+        className={`fixed top-0 w-full z-50 rounded-none px-4 sm:px-6 py-2 flex justify-between items-center backdrop-blur-xl transition-all duration-300 ${
+          scrolled
+            ? 'bg-background/80 border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+            : 'bg-background/40 border-b border-transparent'
+        }`}
+      >
+        <a href="#hero" className="text-xl font-black tracking-tighter">
           <span className="text-primary">&lt;</span>
           Bhargava
           <span className="text-secondary">/&gt;</span>
-        </div>
+        </a>
         
         <div className="hidden lg:block">
           <GooeyNav
@@ -39,7 +53,17 @@ export default function Navbar() {
           />
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open command palette"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:border-primary/50 hover:text-primary transition-colors"
+            >
+              <Command size={12} /> K
+            </button>
+          )}
           <a 
             href="/Bhargava%20Teja-resume.pdf" 
             download 
@@ -54,7 +78,10 @@ export default function Navbar() {
             <FaLinkedin size={24} />
           </a>
           <button 
-            className="lg:hidden text-white hover:text-primary transition-colors"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden text-white hover:text-primary transition-colors p-1"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}

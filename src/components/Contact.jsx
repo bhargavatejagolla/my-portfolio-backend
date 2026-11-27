@@ -1,13 +1,23 @@
-import React, { useRef } from 'react';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Mail, MapPin, Phone, Send, Download, Copy, Check } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiCodechef } from 'react-icons/si';
 import ElectricBorder from './ElectricBorder';
+import GlassIcons from './GlassIcons';
 import TextPressure from './TextPressure';
 import FallingText from './FallingText';
 
 export default function Contact() {
   const formRef = useRef(null);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    await navigator.clipboard?.writeText('bhargavatejagolla@gmail.com');
+    setEmailCopied(true);
+    setTimeout(() => setEmailCopied(false), 1800);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -99,10 +109,19 @@ export default function Contact() {
               <div className="relative p-4 bg-primary/10 text-primary rounded-2xl group-hover:scale-110 transition-transform">
                 <Mail size={28} />
               </div>
-              <div className="relative">
+              <div className="relative min-w-0 flex-1">
                 <h4 className="text-sm text-gray-400 font-mono mb-1">Email</h4>
-                <p className="font-bold text-lg text-gray-200 group-hover:text-primary transition-colors">bhargavatejagolla@gmail.com</p>
+                <p className="font-bold text-sm sm:text-lg text-gray-200 group-hover:text-primary transition-colors break-all">bhargavatejagolla@gmail.com</p>
               </div>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="relative z-10 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-primary/15 border border-white/10 hover:border-primary/40 text-xs font-mono text-gray-300 hover:text-primary transition-all flex items-center gap-1.5 flex-shrink-0"
+              >
+                {emailCopied ? <Check size={14} className="text-primary" /> : <Copy size={14} />}
+                {emailCopied ? 'Copied' : 'Copy'}
+              </button>
             </a>
 
             <a href="tel:8919349090" className="group flex items-center gap-6 p-6 glass-panel border border-white/5 hover:border-secondary/50 transition-all hover:-translate-y-1 overflow-hidden relative cursor-pointer">
@@ -128,26 +147,74 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
-            <a href="https://github.com/bhargavatejagolla" target="_blank" rel="noreferrer" className="p-4 glass-panel hover:bg-primary/20 hover:text-primary transition-all hover:-translate-y-1 border border-white/5 hover:border-primary/50">
-              <FaGithub size={24} />
-            </a>
-            <a href="https://linkedin.com/in/golla-bhargava-teja" target="_blank" rel="noreferrer" className="p-4 glass-panel hover:bg-secondary/20 hover:text-secondary transition-all hover:-translate-y-1 border border-white/5 hover:border-secondary/50">
-              <FaLinkedin size={24} />
-            </a>
-            <a href="https://www.codechef.com/users/bhargavatejago" target="_blank" rel="noreferrer" className="p-4 glass-panel hover:bg-[#8B5CF6]/20 hover:text-[#8B5CF6] transition-all hover:-translate-y-1 border border-white/5 hover:border-[#8B5CF6]/50">
-              <SiCodechef size={24} />
-            </a>
+          <div className="pt-6 pb-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-6">Connect &amp; Profiles</p>
+            <GlassIcons
+              items={[
+                {
+                  icon: <FaGithub />,
+                  color: 'graphite',
+                  label: 'GitHub',
+                  href: 'https://github.com/bhargavatejagolla',
+                  target: '_blank'
+                },
+                {
+                  icon: <FaLinkedin />,
+                  color: 'blue',
+                  label: 'LinkedIn',
+                  href: 'https://linkedin.com/in/golla-bhargava-teja',
+                  target: '_blank'
+                },
+                {
+                  icon: <SiCodechef />,
+                  color: 'purple',
+                  label: 'CodeChef',
+                  href: 'https://www.codechef.com/users/bhargavatejago',
+                  target: '_blank'
+                },
+                {
+                  icon: <Download />,
+                  color: 'green',
+                  label: 'Resume',
+                  href: '/Bhargava%20Teja-resume.pdf',
+                  target: '_blank'
+                }
+              ]}
+              size={66}
+              gap={32}
+              columns={4}
+              roundness={0.65}
+              refraction={0.9}
+              bevel={0.65}
+              dispersion={0.45}
+              frost={0.2}
+              shine={0.9}
+              plate="tilt"
+              tilt={28}
+              hover="lift"
+              parallax={1}
+              labels="always"
+              intro={true}
+              theme="dark"
+              className="!mx-0 max-w-full"
+            />
           </div>
         </div>
 
         <div>
           <ElectricBorder
             color="#61dca3"
-            speed={2}
-            chaos={0.15}
-            thickness={2}
-            style={{ borderRadius: '24px' }}
+            glowColor="#61b3dc"
+            speed={1.15}
+            chaos={0.5}
+            spread={0.6}
+            strands={3}
+            thickness={1.6}
+            glow={0.7}
+            intensity={0.9}
+            arcs={1}
+            borderRadius={24}
+            interactive={true}
             className="h-full"
           >
             <form ref={formRef} onSubmit={handleSubmit} className="p-8 md:p-10 flex flex-col gap-6 h-full bg-[#0c1015] rounded-[24px]">

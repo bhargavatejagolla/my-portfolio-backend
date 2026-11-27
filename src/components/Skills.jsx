@@ -74,28 +74,36 @@ export default function Skills() {
           >
             <ElectricBorder 
               color={category.color}
-              speed={2}
-              chaos={0.12}
-              thickness={2}
-              style={{ borderRadius: '16px' }}
-              className="h-full flex flex-col bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden relative group"
+              speed={1.1}
+              chaos={0.45}
+              spread={0.5}
+              strands={2}
+              thickness={1.4}
+              glow={0.6}
+              intensity={0.85}
+              arcs={0.7}
+              borderRadius={16}
+              interactive={true}
+              className="h-full"
             >
-              {/* Internal Glass Highlight */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+              <div className="h-full flex flex-col bg-white/10 backdrop-blur-2xl border border-white/15 rounded-[16px] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden relative group">
+                {/* Internal Glass Highlight */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
-              <div className="p-6 h-full flex flex-col relative z-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-white/10 rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
-                    {category.icon}
+                <div className="p-6 h-full flex flex-col relative z-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-3 bg-white/10 rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]">
+                      {category.icon}
+                    </div>
+                    <h3 className="text-xl font-bold drop-shadow-md">{category.title}</h3>
                   </div>
-                  <h3 className="text-xl font-bold drop-shadow-md">{category.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {category.skills.map((skill, sIdx) => (
-                    <span key={sIdx} className="text-xs font-bold px-3 py-1.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-full text-gray-200 shadow-sm hover:bg-white/20 hover:text-white transition-colors cursor-default">
-                      {skill}
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {category.skills.map((skill, sIdx) => (
+                      <span key={sIdx} className="text-xs font-bold px-3 py-1.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-full text-gray-200 shadow-sm hover:bg-white/20 hover:text-white transition-colors cursor-default">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </ElectricBorder>

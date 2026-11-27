@@ -5,13 +5,12 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiCodechef } from 'react-icons/si';
 import Shuffle from './Shuffle';
 import { TypeAnimation } from 'react-type-animation';
-import ElectricBorder from './ElectricBorder';
 
 import LetterGlitch from './LetterGlitch';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative flex flex-col items-center min-h-screen px-6 text-center pt-32 lg:pt-[15vh] pb-24 overflow-hidden">
+    <section id="hero" className="relative isolate flex flex-col items-center min-h-screen px-6 text-center pt-32 lg:pt-[15vh] pb-24 overflow-hidden">
       <LetterGlitch
         glitchSpeed={50}
         centerVignette={false}
@@ -27,8 +26,15 @@ export default function Hero() {
         className="relative z-10 max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center lg:items-start"
       >
         <div className="w-full text-left min-w-0">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-mono mb-5 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            </span>
+            Open to AI/ML &amp; SWE Internships
+          </div>
           <h2 className="text-primary font-mono mb-4 text-lg">Hello, I am</h2>
-          <h1 className="mb-4 flex flex-wrap gap-x-3 lg:gap-x-5 text-5xl lg:text-7xl font-black leading-tight tracking-tight text-white m-0">
+          <h1 className="mb-4 flex flex-wrap gap-x-3 lg:gap-x-5 text-4xl sm:text-5xl lg:text-7xl font-black leading-tight tracking-tight text-white m-0">
             <Shuffle
               text="Golla"
               shuffleDirection="right"
@@ -153,7 +159,7 @@ export default function Hero() {
 
         {/* Profile Image */}
         <div className="flex-1 flex justify-center lg:justify-end mt-12 lg:mt-0 w-full">
-          <div className="relative w-64 h-64 lg:w-80 lg:h-80 rounded-full p-2 glass-panel overflow-hidden border-2 border-primary/50 shadow-[0_0_30px_rgba(97,220,163,0.2)] flex-shrink-0">
+          <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full p-2 glass-panel overflow-hidden border-2 border-primary/50 shadow-[0_0_30px_rgba(97,220,163,0.2)] flex-shrink-0">
             <img 
               src="/bt.jpeg" 
               alt="Bhargava Teja Golla" 

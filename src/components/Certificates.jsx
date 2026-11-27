@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Award, BookOpen, Star, ShieldCheck } from 'lucide-react';
 import TrueFocus from './TrueFocus';
 
@@ -33,7 +34,15 @@ export default function Certificates() {
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {certificates.map((cert, idx) => (
-          <div key={idx} className="glass-panel p-6 text-center hover:-translate-y-2 transition-transform flex flex-col justify-between">
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -8, scale: 1.02 }}
+            className="glass-panel p-6 text-center transition-colors border border-white/5 hover:border-primary/40 hover:shadow-[0_0_25px_rgba(97,220,163,0.15)] flex flex-col justify-between"
+          >
             <div className="flex justify-center mb-4">{cert.icon}</div>
             <h3 className="font-bold text-sm mb-2">{cert.title}</h3>
             <div>
@@ -42,7 +51,7 @@ export default function Certificates() {
                 {cert.date}
               </span>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
