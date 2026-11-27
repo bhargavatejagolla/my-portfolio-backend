@@ -23,7 +23,7 @@ const mixRgb = (a, b, t) => [
 export default function AeroShardsFallback({
   shardColor = '#61dca3',
   accentColor = '#61b3dc',
-  count = 460,
+  count = 200,
 }) {
   const canvasRef = useRef(null);
 
@@ -39,6 +39,7 @@ export default function AeroShardsFallback({
     let raf = 0;
     let width = 1;
     let height = 1;
+    let visible = false;
     const pointer = { x: -9999, y: -9999, active: false };
     const pulses = [];
 
@@ -147,6 +148,10 @@ export default function AeroShardsFallback({
 
     let last = performance.now();
     const tick = (now) => {
+      if (!visible || document.hidden) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -295,16 +300,26 @@ export default function AeroShardsFallback({
 
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    const io = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    });
+    io.observe(canvas);
+
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
 
     resize();
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);

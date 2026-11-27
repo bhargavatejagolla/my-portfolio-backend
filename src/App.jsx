@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
@@ -15,11 +15,9 @@ import CommandPalette from './components/CommandPalette';
 import SectionRail from './components/SectionRail';
 import ScreenLoader from './components/ScreenLoader';
 import Cursor from './components/Cursor';
-import CinematicBokeh from './components/CinematicBokeh';
 
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const auraRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -44,7 +42,7 @@ function App() {
     if (reduced) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -56,15 +54,8 @@ function App() {
     };
     raf = requestAnimationFrame(loop);
 
-    const onPointerMove = (e) => {
-      if (e.pointerType === 'touch' || !auraRef.current) return;
-      auraRef.current.style.background = `radial-gradient(520px circle at ${e.clientX}px ${e.clientY}px, rgba(97, 220, 163, 0.065), transparent 70%)`;
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onPointerMove);
       lenis.destroy();
     };
   }, []);
@@ -73,10 +64,6 @@ function App() {
     <div className="min-h-screen text-white font-sans selection:bg-primary/30">
       <ScreenLoader />
       <Cursor />
-      <CinematicBokeh />
-
-      {/* Subtle Cursor Ambient Aura */}
-      <div ref={auraRef} className="fixed inset-0 z-30 pointer-events-none hidden md:block transition-opacity duration-300" />
 
       {/* Top Scroll Progress Bar */}
       <motion.div

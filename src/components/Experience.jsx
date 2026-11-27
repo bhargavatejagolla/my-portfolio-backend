@@ -97,7 +97,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative rounded-2xl border p-6 md:p-8 transition-all duration-300 group backdrop-blur-xl ${
+              className={`relative rounded-2xl border p-6 md:p-8 transition-all duration-300 group backdrop-blur-sm ${
                 exp.highlight
                   ? 'bg-[#0b1613]/85 border-primary/40 shadow-[0_0_40px_rgba(97,220,163,0.14)]'
                   : 'bg-[#0a0e0d]/70 border-white/10 hover:border-primary/35 hover:bg-[#0b1411]/80'

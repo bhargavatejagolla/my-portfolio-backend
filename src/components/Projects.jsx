@@ -155,7 +155,7 @@ export default function Projects() {
               }}
             />
           ) : (
-            <AeroShardsFallback shardColor="#61dca3" accentColor="#61b3dc" count={460} />
+            <AeroShardsFallback shardColor="#61dca3" accentColor="#61b3dc" count={200} />
           )}
         </div>
       </div>

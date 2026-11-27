@@ -15,6 +15,7 @@ export default function WorkExpParticles({ count = 90 }) {
     let width = 1;
     let height = 1;
     let raf = 0;
+    let visible = false;
 
     const particles = Array.from({ length: count }, (_, i) => ({
       x: Math.random(),
@@ -37,8 +38,11 @@ export default function WorkExpParticles({ count = 90 }) {
 
     let last = performance.now();
     const tick = (now) => {
+      if (!visible || document.hidden) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(tick);
-      if (document.hidden) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
@@ -57,12 +61,22 @@ export default function WorkExpParticles({ count = 90 }) {
 
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    const io = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    });
+    io.observe(canvas);
+
     resize();
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
     };
   }, [count]);
 

@@ -86,7 +86,7 @@ export default function Skills() {
               interactive={true}
               className="h-full"
             >
-              <div className="h-full flex flex-col bg-white/10 backdrop-blur-2xl border border-white/15 rounded-[16px] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden relative group">
+              <div className="h-full flex flex-col bg-[#0c110f]/85 border border-white/15 rounded-[16px] shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden relative group">
                 {/* Internal Glass Highlight */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
 
