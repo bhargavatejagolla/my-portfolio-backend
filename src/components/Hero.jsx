@@ -20,20 +20,32 @@ export default function Hero() {
       />
       
       <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
         className="relative z-10 max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center lg:items-start"
       >
         <div className="w-full text-left min-w-0">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-mono mb-5 backdrop-blur-md">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-mono mb-5 backdrop-blur-md"
+          >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Open to AI/ML &amp; SWE Internships
-          </div>
-          <h2 className="text-primary font-mono mb-4 text-lg">Hello, I am</h2>
+            Full-Stack Developer Intern @ Aethriz AI
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="text-primary font-mono mb-4 text-lg"
+          >
+            Hello, I am
+          </motion.h2>
           <h1 className="mb-4 flex flex-wrap gap-x-3 lg:gap-x-5 text-4xl sm:text-5xl lg:text-7xl font-black leading-tight tracking-tight text-white m-0">
             <Shuffle
               text="Golla"
@@ -115,7 +127,7 @@ export default function Hero() {
             <div className="relative z-10 flex flex-wrap gap-3 md:gap-4 items-center text-gray-300 font-mono text-xs md:text-sm mb-6">
               <span className="flex items-center gap-2 border border-white/5 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(97,220,163,0.8)]"></span>
-                30+ GitHub Projects
+                58+ GitHub Repositories
               </span>
               <span className="flex items-center gap-2 border border-white/5 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(97,220,163,0.8)]"></span>
@@ -158,8 +170,13 @@ export default function Hero() {
         </div>
 
         {/* Profile Image */}
-        <div className="flex-1 flex justify-center lg:justify-end mt-12 lg:mt-0 w-full">
-          <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full p-2 glass-panel overflow-hidden border-2 border-primary/50 shadow-[0_0_30px_rgba(97,220,163,0.2)] flex-shrink-0">
+        <motion.div
+          initial={{ opacity: 0, x: 40, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="flex-1 flex justify-center lg:justify-end mt-12 lg:mt-0 w-full"
+        >
+          <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full p-2 glass-panel overflow-hidden border-2 border-primary/50 shadow-[0_0_30px_rgba(97,220,163,0.2)] hover:shadow-[0_0_45px_rgba(97,220,163,0.35)] transition-shadow duration-500 flex-shrink-0">
             <img 
               src="/bt.jpeg" 
               alt="Bhargava Teja Golla" 
@@ -174,7 +191,7 @@ export default function Hero() {
               Builder
             </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       <motion.div 

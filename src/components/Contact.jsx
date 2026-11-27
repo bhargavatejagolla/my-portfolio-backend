@@ -6,6 +6,7 @@ import ElectricBorder from './ElectricBorder';
 import GlassIcons from './GlassIcons';
 import TextPressure from './TextPressure';
 import FallingText from './FallingText';
+import AmbientStarfield from './AmbientStarfield';
 
 export default function Contact() {
   const formRef = useRef(null);
@@ -65,8 +66,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5">
-      <div className="text-center mb-16">
+    <section id="contact" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5 relative z-10">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <AmbientStarfield density={0.8} />
+      </div>
+      <div className="text-center mb-16 relative z-10">
         <div style={{ position: 'relative', height: '100px', width: '100%', maxWidth: '600px', margin: '0 auto' }}>
           <TextPressure
             text="GET IN TOUCH"
@@ -84,7 +88,7 @@ export default function Contact() {
         <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-4"></div>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12">
+      <div className="grid lg:grid-cols-2 gap-12 relative z-10">
         <div className="space-y-8">
           <div style={{ height: '300px', width: '100%', position: 'relative' }}>
             <FallingText

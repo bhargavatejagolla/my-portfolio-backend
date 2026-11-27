@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MonitorPlay, BrainCircuit, Database, CloudSun, Leaf, Activity, ArrowUpRight, X, Layers } from 'lucide-react';
+import { MonitorPlay, BrainCircuit, Database, Bot, MapPin, FileText, Building2, TestTube2, ArrowUpRight, X, Layers } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import BorderGlow from './BorderGlow';
 import AeroShards from './AeroShards';
@@ -24,35 +24,87 @@ export default function Projects() {
 
   const projects = [
     {
-      title: "LAMINAR – AI Vision Monitoring",
+      title: "Laminar – Smart City AI Vision",
       category: "AI & ML",
-      desc: "High-performance AI vision monitoring system managing multiple camera streams for automated analysis. Custom backend architecture optimized for worker lifecycle and robust frame ingestion.",
+      desc: "Next-generation AI-powered analytics & vision intelligence platform for smart cities. High-throughput YOLOv8 frame ingestion with FastAPI and Next.js.",
       metrics: [
-        "Supported 10+ concurrent HD camera streams",
-        "Reduced processing latency by 35%",
-        "Achieved 95% accuracy in anomaly detection"
+        "Real-time multi-stream YOLOv8 inference & anomaly detection",
+        "FastAPI + Next.js architecture with MIT-licensed open-source release",
+        "Starred on GitHub for smart-city computer vision pipeline"
       ],
       icon: <MonitorPlay size={32} />,
-      tech: ["Python", "Computer Vision", "Backend", "AI"],
+      tech: ["Python", "YOLOv8", "FastAPI", "Next.js"],
       link: "https://github.com/bhargavatejagolla/Laminar"
     },
     {
-      title: "Deep Learning – Dog Vision",
-      category: "AI & ML",
-      desc: "End-to-end deep learning model for real-time dog breed classification. Engineered robust dataset preprocessing pipelines and applied transfer learning for optimization.",
+      title: "LocalPulse – Civic AI Platform",
+      category: "Full-Stack & IoT",
+      desc: "Civic engagement platform empowering citizens to report, track, and resolve local issues in real time, powered by Gemini AI, PostGIS, and gamification.",
       metrics: [
-        "Achieved 93% top-1 accuracy across 120 breeds",
-        "Processed and trained on 10,000+ images",
-        "Optimized model size by 40% for faster inference"
+        "Geospatial issue clustering & routing with PostGIS",
+        "Gemini AI automated issue categorization & priority scoring",
+        "Cross-platform React Native + Expo mobile experience"
       ],
-      icon: <BrainCircuit size={32} />,
-      tech: ["Python", "Neural Networks", "Colab"],
-      link: "https://github.com/bhargavatejagolla/end-to-end-dog-vision-video.ipynb"
+      icon: <MapPin size={32} />,
+      tech: ["TypeScript", "React Native", "PostGIS", "Gemini AI"],
+      link: "https://github.com/bhargavatejagolla/localpulse"
+    },
+    {
+      title: "AgentBaazar Cloud",
+      category: "AI & ML",
+      desc: "Internet-native operating system for AI agent commerce powered by x402 micropayments, Algorand, and real-world APIs.",
+      metrics: [
+        "Autonomous AI agent marketplace with x402 micropayment rails",
+        "On-chain settlement & verification via Algorand",
+        "Modular React + TypeScript agent discovery interface"
+      ],
+      icon: <Bot size={32} />,
+      tech: ["React", "TypeScript", "x402", "Algorand"],
+      link: "https://github.com/bhargavatejagolla/AgentBaazar-cloud"
+    },
+    {
+      title: "ResumePilotAI",
+      category: "AI & ML",
+      desc: "AI-driven resume intelligence and ATS optimization engine built in Python to analyze, score, and tailor resumes for engineering roles.",
+      metrics: [
+        "Automated keyword gap analysis & role-fit scoring",
+        "Structured parsing and actionable bullet-point feedback",
+        "Built with modular Python NLP & LLM workflows"
+      ],
+      icon: <FileText size={32} />,
+      tech: ["Python", "AI / NLP", "LLMs"],
+      link: "https://github.com/bhargavatejagolla/ResumePilotAI"
+    },
+    {
+      title: "EstateOS",
+      category: "Full-Stack & IoT",
+      desc: "Modern TypeScript property & real estate operating system streamlining listings, tenant workflows, and operational analytics.",
+      metrics: [
+        "End-to-end TypeScript full-stack architecture",
+        "Clean dashboard for property lifecycle & workflow management",
+        "Responsive, type-safe UI components"
+      ],
+      icon: <Building2 size={32} />,
+      tech: ["TypeScript", "Full-Stack", "UI Systems"],
+      link: "https://github.com/bhargavatejagolla/EstateOS"
+    },
+    {
+      title: "Selenium Web Automation Suite",
+      category: "Full-Stack & IoT",
+      desc: "Containerized QA & end-to-end browser automation framework integrating Selenium WebDriver, Pytest, Next.js, and Docker Compose.",
+      metrics: [
+        "Reproducible containerized test execution via Docker Compose",
+        "Automated E2E regression flows with Pytest & Selenium",
+        "Built-in reporting & CI-ready architecture"
+      ],
+      icon: <TestTube2 size={32} />,
+      tech: ["TypeScript", "Selenium", "Pytest", "Docker"],
+      link: "https://github.com/bhargavatejagolla/Selenium-Web-Automation-Framework"
     },
     {
       title: "Movie Bookings SQL Analytics",
       category: "Data & SQL",
-      desc: "Comprehensive SQL data architecture managing a robust movie bookings database. Handled complex joins, advanced aggregations, and business-critical analytics scenarios.",
+      desc: "Comprehensive SQL data architecture managing a movie bookings database with complex joins, aggregations, and business-critical analytics.",
       metrics: [
         "Optimized queries, reducing execution time by 50%",
         "Managed complex schemas for 1M+ simulated records",
@@ -63,43 +115,17 @@ export default function Projects() {
       link: "https://github.com/bhargavatejagolla/movie-bookings-sql-project"
     },
     {
-      title: "Bulldozer Price Prediction",
+      title: "Deep Learning – Dog Vision",
       category: "AI & ML",
-      desc: "End-to-end regression ML pipeline predicting heavy equipment auction prices. Comprehensive workflow from data cleaning and feature engineering to model evaluation.",
+      desc: "End-to-end deep learning model for real-time dog breed classification using transfer learning and optimized inference pipelines.",
       metrics: [
-        "Processed large dataset of 400,000+ auction records",
-        "Engineered 30+ novel features from time-series data",
-        "Achieved competitive RMSLE of 0.24 on validation"
+        "Achieved 93% top-1 accuracy across 120 breeds",
+        "Processed and trained on 10,000+ images",
+        "Optimized model size by 40% for faster inference"
       ],
-      icon: <Activity size={32} />,
-      tech: ["Python", "Scikit-Learn", "Regression"],
-      link: "https://github.com/bhargavatejagolla/Bulldozer-Price-Prediction---End-to-End-Regression-Project"
-    },
-    {
-      title: "WeatherSphere Pro",
-      category: "Full-Stack & IoT",
-      desc: "Fully responsive, performance-optimized weather application powered by OpenWeatherMap API. Features dynamic day/night themes, animated icons, and real-time forecasts.",
-      metrics: [
-        "Delivered <200ms API response integration",
-        "Achieved 100% Lighthouse accessibility score",
-        "Handled 5-day forecasts with dynamic UI rendering"
-      ],
-      icon: <CloudSun size={32} />,
-      tech: ["HTML", "CSS", "JavaScript", "API"],
-      link: "https://github.com/bhargavatejagolla/weather-sphere-pro"
-    },
-    {
-      title: "Automatic Plant Watering System",
-      category: "Full-Stack & IoT",
-      desc: "IoT-based smart irrigation using Arduino and precision sensors. Implemented continuous soil moisture monitoring to trigger autonomous watering cycles.",
-      metrics: [
-        "Reduced water consumption by 30% via targeted irrigation",
-        "Maintained soil moisture within optimal 60-80% range",
-        "Operated autonomously for 3+ months continuously"
-      ],
-      icon: <Leaf size={32} />,
-      tech: ["Arduino", "IoT", "C++"],
-      link: "https://github.com/bhargavatejagolla"
+      icon: <BrainCircuit size={32} />,
+      tech: ["Python", "Neural Networks", "Transfer Learning"],
+      link: "https://github.com/bhargavatejagolla/end-to-end-dog-vision-video.ipynb"
     }
   ];
 
@@ -233,8 +259,8 @@ export default function Projects() {
         </motion.div>
 
         <div className="mt-16 text-center">
-          <a href="https://github.com/bhargavatejagolla" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 glass-panel px-8 py-3 rounded-full font-bold hover:bg-white/10 transition-all">
-            <FaGithub size={20} /> View All 30 Repositories
+          <a href="https://github.com/bhargavatejagolla?tab=repositories" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 glass-panel px-8 py-3 rounded-full font-bold hover:bg-white/10 transition-all">
+            <FaGithub size={20} /> View All 58 Repositories
           </a>
         </div>
       </div>

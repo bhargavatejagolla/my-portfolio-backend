@@ -13,6 +13,9 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import CommandPalette from './components/CommandPalette';
 import SectionRail from './components/SectionRail';
+import ScreenLoader from './components/ScreenLoader';
+import Cursor from './components/Cursor';
+import CinematicBokeh from './components/CinematicBokeh';
 
 function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -68,6 +71,10 @@ function App() {
 
   return (
     <div className="min-h-screen text-white font-sans selection:bg-primary/30">
+      <ScreenLoader />
+      <Cursor />
+      <CinematicBokeh />
+
       {/* Subtle Cursor Ambient Aura */}
       <div ref={auraRef} className="fixed inset-0 z-30 pointer-events-none hidden md:block transition-opacity duration-300" />
 

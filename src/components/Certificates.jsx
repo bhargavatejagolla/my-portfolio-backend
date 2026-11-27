@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, BookOpen, Star, ShieldCheck } from 'lucide-react';
 import TrueFocus from './TrueFocus';
+import AmbientStarfield from './AmbientStarfield';
 
 export default function Certificates() {
   const certificates = [
@@ -16,8 +17,9 @@ export default function Certificates() {
   ];
 
   return (
-    <section id="certificates" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5 relative z-10">
-      <div className="text-center mb-16">
+    <section id="certificates" className="py-24 px-6 max-w-6xl mx-auto border-t border-white/5 relative z-10 overflow-hidden">
+      <AmbientStarfield density={0.85} />
+      <div className="text-center mb-16 relative z-10">
         <TrueFocus 
           sentence="Certifications & Achievements"
           manualMode={false}
@@ -32,7 +34,7 @@ export default function Certificates() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
         {certificates.map((cert, idx) => (
           <motion.div
             key={idx}

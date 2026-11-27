@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Target, Zap, Rocket, Brain } from 'lucide-react';
 import ScrambledText from './ScrambledText';
 import TextPressure from './TextPressure';
+import NeuralConstellation from './NeuralConstellation';
 
 function CountUpStat({ target, decimals = 0, suffix = '', label, accentClass }) {
   const ref = useRef(null);
@@ -37,8 +38,9 @@ function CountUpStat({ target, decimals = 0, suffix = '', label, accentClass }) 
 
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 relative z-10 border-t border-white/5">
-      <div className="text-center mb-16">
+    <section id="about" className="py-24 px-6 relative z-10 border-t border-white/5 overflow-hidden">
+      <NeuralConstellation nodeCount={46} />
+      <div className="text-center mb-16 relative z-10">
         <div style={{ position: 'relative', height: '100px', width: '100%', maxWidth: '600px', margin: '0 auto' }}>
           <TextPressure
             text="ABOUT ME"
@@ -56,7 +58,7 @@ export default function About() {
         <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-4"></div>
       </div>
       
-      <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+      <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -79,7 +81,7 @@ export default function About() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {[
             { icon: <Brain className="text-primary mx-auto mb-4" size={32} />, title: "AI / ML Focus", desc: "Deep learning & LLM Engineering", hover: "hover:border-primary/50 hover:shadow-[0_0_30px_rgba(97,220,163,0.3)]" },
-            { icon: <Rocket className="text-secondary mx-auto mb-4" size={32} />, title: "Active Builder", desc: "30+ GitHub Repositories", hover: "hover:border-secondary/50 hover:shadow-[0_0_30px_rgba(97,179,220,0.3)]" },
+            { icon: <Rocket className="text-secondary mx-auto mb-4" size={32} />, title: "Active Builder", desc: "58+ GitHub Repositories", hover: "hover:border-secondary/50 hover:shadow-[0_0_30px_rgba(97,179,220,0.3)]" },
             { icon: <Target className="text-purple-400 mx-auto mb-4" size={32} />, title: "Competitive", desc: "CodeChef & Hackathons", hover: "hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(192,132,252,0.3)]" },
             { icon: <Zap className="text-yellow-400 mx-auto mb-4" size={32} />, title: "High Achiever", desc: "8.86 CGPA", hover: "hover:border-yellow-400/50 hover:shadow-[0_0_30px_rgba(250,204,21,0.3)]" }
           ].map((card, i) => (
@@ -108,7 +110,7 @@ export default function About() {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-6xl mx-auto mt-10 glass-panel border border-white/10 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/10 py-4"
       >
-        <CountUpStat target={30} suffix="+" label="GitHub Repositories" accentClass="text-primary" />
+        <CountUpStat target={58} suffix="+" label="GitHub Repositories" accentClass="text-primary" />
         <CountUpStat target={8.86} decimals={2} label="B.Tech CGPA" accentClass="text-secondary" />
         <CountUpStat target={64} suffix="+" label="Certifications" accentClass="text-purple-400" />
         <CountUpStat target={150} suffix="+" label="Hackathon Teams Faced" accentClass="text-yellow-400" />
