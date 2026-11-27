@@ -104,7 +104,7 @@ export default function Hero() {
               sequence={[
                 'AI & ML Engineer',
                 2000,
-                'Web Developer',
+                'Full-Stack Developer',
                 2000,
                 'Software Developer',
                 2000,

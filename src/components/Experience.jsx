@@ -8,11 +8,11 @@ export default function Experience() {
   const experiences = [
     {
       year: "2026",
-      title: "Full-Stack Web Developer Intern",
+      title: "Full-Stack Developer Intern",
       subtitle: "Aethriz AI Healthcare & Research Pvt. Ltd. • Oct 2026 – Jan 2027 (Remote)",
       icon: <Code2 className="text-primary" size={24} />,
       points: [
-        "Engineering an advanced, production-grade full-stack web platform for Aethriz AI Healthcare & Research.",
+        "Engineering an advanced, production-grade full-stack platform and applications for Aethriz AI Healthcare & Research.",
         "Building responsive, accessible frontend interfaces, server-side APIs, and scalable database integrations.",
         "Driving end-to-end testing, validation, security hardening, and technical documentation."
       ],
