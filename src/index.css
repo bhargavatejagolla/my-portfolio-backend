@@ -1,62 +1,327 @@
 @import "tailwindcss";
 
 @theme {
+  /* REFRACT Palette — Anchored to navy suit & studio optics */
+  --color-obsidian: #05070b;
+  --color-midnight: #0c1426;
+  --color-midnight-elevated: #121e36;
+  --color-optical-blue: #5ba4e6;
+  --color-neural-mint: #61dca3;
+  --color-titanium: #9aa7b8;
+  --color-pearl: #f3f5f8;
+
+  /* Backward-compatible semantic aliases */
   --color-primary: #61dca3;
-  --color-secondary: #61b3dc;
-  --color-accent: #2b4539;
-  --color-background: #050505;
+  --color-secondary: #5ba4e6;
+  --color-accent: #13203b;
+  --color-background: #05070b;
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@property --glass-angle {
+  syntax: '<angle>';
+  initial-value: 120deg;
+  inherits: false;
+}
+
+:root {
+  color-scheme: dark;
+  --mx: 50%;
+  --my: 50%;
 }
 
 html {
+  background-color: #05070b;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-background);
-  color: white;
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background-color: #05070b;
+  color: #f3f5f8;
+  font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Subtle etched optical grain overlay + cinema film texture */
+.optical-grain {
+  background-image: radial-gradient(rgba(243, 245, 248, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.cinema-film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .section-title {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
+.editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle shimmer animation for featured italic accents */
+@keyframes optical-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-optical-shimmer {
+  background: linear-gradient(110deg, #6baef0 0%, #f3f5f8 38%, #61dca3 65%, #8da4f7 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: optical-shimmer 7s ease-in-out infinite;
+}
+
+/* ============================================================
+   REFRACT 5-MATERIAL LIQUID-OPTICAL GLASS SYSTEM
+   (True translucency so live GLSL caustics refract through!)
+   ============================================================ */
+
+/* Material 1: Optical Glass (Clear Refractive Frame & Hero Accent) */
+.glass-optical {
+  background: linear-gradient(
+    145deg,
+    rgba(243, 245, 248, 0.11) 0%,
+    rgba(91, 164, 230, 0.06) 45%,
+    rgba(97, 220, 163, 0.04) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(243, 245, 248, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.34),
+    inset 1px 0 0 rgba(243, 245, 248, 0.14),
+    inset 0 -1px 0 rgba(91, 164, 230, 0.16),
+    0 28px 80px -22px rgba(0, 0, 0, 0.72);
+}
+
+/* Material 2: Smoked Glass (Navigation, HUD, Pills) */
+.glass-smoked {
+  background: rgba(9, 14, 26, 0.56);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(243, 245, 248, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 18px 42px -16px rgba(0, 0, 0, 0.65);
+}
+
+/* Material 3: Frosted Glass (Dark Smoked Optical Crystal) */
+.glass-frosted,
 .glass-panel {
-  background-color: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(11, 18, 34, 0.56) 52%,
+    rgba(5, 9, 18, 0.68) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(243, 245, 248, 0.11);
+  border-radius: 1.35rem;
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.18),
+    inset 1px 0 0 rgba(243, 245, 248, 0.06),
+    inset 0 -1px 0 rgba(91, 164, 230, 0.08),
+    0 24px 60px -22px rgba(0, 0, 0, 0.78);
 }
 
-.text-glow {
-  text-shadow: 0 0 20px rgba(97, 220, 163, 0.5);
+/* Material 4: Iridescent Liquid Glass (Interactive 3D Tilt Cards) */
+@keyframes border-rotate {
+  to { --glass-angle: 480deg; }
+}
+
+.glass-iridescent {
+  position: relative;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(11, 18, 34, 0.56) 50%,
+    rgba(5, 9, 18, 0.68) 100%
+  );
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(243, 245, 248, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.18),
+    inset 1px 0 0 rgba(243, 245, 248, 0.06),
+    0 22px 54px -24px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Moving caustic spotlight & specular glint inside the card */
+.glass-iridescent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(243, 245, 248, 0.16),
+    rgba(91, 164, 230, 0.16) 28%,
+    rgba(97, 220, 163, 0.09) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Rotating thin-film chromatic rim on hover */
+.glass-iridescent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glass-angle),
+    rgba(91, 164, 230, 0.65),
+    rgba(243, 245, 248, 0.55),
+    rgba(97, 220, 163, 0.6),
+    rgba(141, 164, 247, 0.5),
+    rgba(91, 164, 230, 0.65)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.glass-iridescent:hover::before,
+.glass-iridescent:focus-within::before {
+  opacity: 1;
+}
+
+.glass-iridescent:hover::after {
+  opacity: 0.9;
+  animation: border-rotate 5s linear infinite;
+}
+
+.glass-iridescent:hover {
+  border-color: rgba(243, 245, 248, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.32),
+    0 30px 75px -20px rgba(8, 22, 48, 0.85),
+    0 0 42px -12px rgba(91, 164, 230, 0.35);
+}
+
+/* Material 5: Liquid Glass (Primary Actions & Optical Sweeps) */
+.glass-liquid {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(91, 164, 230, 0.32) 0%,
+    rgba(19, 34, 62, 0.72) 50%,
+    rgba(97, 220, 163, 0.24) 100%
+  );
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(243, 245, 248, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.45),
+    inset 0 -1px 0 rgba(97, 220, 163, 0.2),
+    0 14px 36px -12px rgba(91, 164, 230, 0.42);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.glass-liquid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(243, 245, 248, 0.36) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass-liquid:hover::after {
+  transform: translateX(125%);
+}
+
+.glass-liquid:hover {
+  border-color: rgba(97, 220, 163, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 245, 248, 0.6),
+    0 18px 46px -10px rgba(97, 220, 163, 0.4);
+  transform: translateY(-2px);
+}
+
+.glass-liquid:active {
+  transform: scale(0.97);
+}
+
+/* Character seamless studio vignette mask */
+.character-mask {
+  mask-image: radial-gradient(ellipse 76% 84% at 50% 46%, #000 58%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 46%, #000 58%, transparent 98%);
 }
 
 /* Sleek custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #05070b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(97, 220, 163, 0.45), rgba(97, 179, 220, 0.45));
+  background: linear-gradient(180deg, rgba(91, 164, 230, 0.55), rgba(97, 220, 163, 0.55));
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(97, 220, 163, 0.8), rgba(97, 179, 220, 0.8));
+  background: linear-gradient(180deg, rgba(91, 164, 230, 0.9), rgba(97, 220, 163, 0.9));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-optical-shimmer,
+  .glass-iridescent:hover::after {
+    animation: none;
+  }
+  .glass-liquid::after,
+  .glass-iridescent::before {
+    transition: none;
+  }
 }

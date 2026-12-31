@@ -1,206 +1,302 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, Mail, Download } from 'lucide-react';
+import { ArrowDownRight, ChevronDown, Download, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiCodechef } from 'react-icons/si';
-import Shuffle from './Shuffle';
-import { TypeAnimation } from 'react-type-animation';
+import { PROFILE } from '../data/portfolioData';
+import OpticalStudioCanvas from './OpticalStudioCanvas';
+import LivingCharacter from './LivingCharacter';
+import MagneticWrap from './MagneticWrap';
 
-import LetterGlitch from './LetterGlitch';
+function HeroClock() {
+  const [label, setLabel] = useState('');
+  useEffect(() => {
+    const update = () => {
+      try {
+        setLabel(
+          new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+          }).format(new Date())
+        );
+      } catch {
+        setLabel('');
+      }
+    };
+    update();
+    const id = setInterval(update, 30000);
+    return () => clearInterval(id);
+  }, []);
+  return label ? <span className="tabular-nums text-titanium">{label} IST</span> : null;
+}
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const scrollProgressRef = useRef(0);
+  const idleTimerRef = useRef(null);
+
+  const [hoverMood, setHoverMood] = useState(null);
+  const [gazeMood, setGazeMood] = useState('center');
+  const [manualMood, setManualMood] = useState(null);
+
+  useEffect(() => {
+    const onMove = (e) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = -((e.clientY / window.innerHeight) * 2 - 1);
+      pointerRef.current = { x: nx, y: ny };
+
+      setManualMood(null);
+
+      // True 2D cursor gaze tracking relative to portrait center (right-center on desktop)
+      const cx = window.innerWidth >= 1024 ? 0.42 : 0;
+      const cy = 0.05;
+      const dx = nx - cx;
+      const dy = ny - cy;
+
+      if (Math.abs(dx) < 0.16 && Math.abs(dy) < 0.2) {
+        setGazeMood('center');
+      } else if (dy > 0.36 && dx < 0.25) {
+        setGazeMood('think');
+      } else if (dy < -0.36 && Math.abs(dx) < 0.45) {
+        setGazeMood('down');
+      } else if (dx < 0) {
+        setGazeMood('left');
+      } else {
+        setGazeMood('right');
+      }
+
+      clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = setTimeout(() => {
+        setGazeMood('center');
+      }, 4200);
+    };
+
+    const onScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
+      scrollProgressRef.current = progress;
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      clearTimeout(idleTimerRef.current);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const characterState = manualMood || hoverMood || gazeMood;
+
   return (
-    <section id="hero" className="relative isolate flex flex-col items-center min-h-screen px-6 text-center pt-32 lg:pt-[15vh] pb-24 overflow-hidden">
-      <LetterGlitch
-        glitchSpeed={50}
-        centerVignette={false}
-        outerVignette={false}
-        smooth={true}
-        className="absolute inset-0 w-full h-full"
+    <section
+      id="hero"
+      ref={sectionRef}
+      className="relative isolate min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-center overflow-hidden bg-obsidian pt-24 pb-16 px-6 z-20"
+    >
+      {/* Environmental Obsidian → Midnight Navy Studio Light (seamless fade into global dark field!) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_56%_at_72%_46%,rgba(19,32,59,0.58),rgba(4,6,11,0.0)_74%)]"
       />
-      
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-        className="relative z-10 max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center lg:items-start"
-      >
-        <div className="w-full text-left min-w-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 optical-grain opacity-45" />
+
+      {/* Genuine Three.js + GLSL Refractive Optical Rings & Prisms */}
+      <OpticalStudioCanvas
+        pointerRef={pointerRef}
+        scrollProgressRef={scrollProgressRef}
+        className="absolute inset-0 z-0"
+      />
+
+      {/* Main Editorial Grid */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto xl:pr-10 grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-8 items-center">
+        {/* Left Editorial Column (headline & CTAs FIRST on mobile so primary value is above the fold!) */}
+        <div className="text-left min-w-0 order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-smoked text-[11px] font-mono mb-7"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neural-mint opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-neural-mint" />
+            </span>
+            <span className="text-pearl/90">{PROFILE.badge}</span>
+            <span className="hidden sm:inline text-white/20">·</span>
+            <span className="hidden sm:inline">
+              <HeroClock />
+            </span>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-optical-blue mb-4"
+          >
+            {PROFILE.name} — Portfolio
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-extrabold text-pearl text-[2.75rem] sm:text-6xl xl:text-[4.85rem] leading-[0.98] tracking-[-0.04em] mb-5 sm:mb-6"
+          >
+            Engineering
+            <br />
+            the invisible.
+            <br />
+            <span className="editorial-italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-optical-blue via-pearl to-neural-mint">
+              Making intelligence visible.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="text-titanium text-base sm:text-lg leading-relaxed max-w-xl mb-9 font-light"
+          >
+            AI/ML Engineer &amp; Full-Stack Developer building computer vision pipelines, autonomous agent networks, geospatial AI systems, and expressive interactive interfaces.
+          </motion.p>
+
+          {/* Interactive CTAs (wired to character reaction engine + magnetic physics!) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-mono mb-5 backdrop-blur-md"
+            transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-3.5 mb-9"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            Full-Stack Developer Intern @ Aethriz AI
+            <MagneticWrap strength={0.22}>
+              <a
+                href="#projects"
+                onPointerEnter={() => setHoverMood('think')}
+                onPointerLeave={() => setHoverMood(null)}
+                onFocus={() => setHoverMood('think')}
+                onBlur={() => setHoverMood(null)}
+                className="glass-liquid inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-pearl"
+              >
+                Explore Work <ArrowDownRight size={16} />
+              </a>
+            </MagneticWrap>
+
+            <MagneticWrap strength={0.22}>
+              <a
+                href="#contact"
+                onPointerEnter={() => setHoverMood('smile')}
+                onPointerLeave={() => setHoverMood(null)}
+                onFocus={() => setHoverMood('smile')}
+                onBlur={() => setHoverMood(null)}
+                className="glass-smoked inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-pearl hover:border-neural-mint/50 transition-colors"
+              >
+                Contact Me
+              </a>
+            </MagneticWrap>
+
+            <MagneticWrap strength={0.18}>
+              <a
+                href={PROFILE.resumeUrl}
+                download
+                onPointerEnter={() => setHoverMood('left')}
+                onPointerLeave={() => setHoverMood(null)}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-medium text-titanium hover:text-pearl transition-colors"
+              >
+                <Download size={15} /> Resume
+              </a>
+            </MagneticWrap>
           </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="text-primary font-mono mb-4 text-lg"
+
+          {/* Minimal Proof Line + Social Links */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-5"
           >
-            Hello, I am
-          </motion.h2>
-          <h1 className="mb-4 flex flex-wrap gap-x-3 lg:gap-x-5 text-4xl sm:text-5xl lg:text-7xl font-black leading-tight tracking-tight text-white m-0">
-            <Shuffle
-              text="Golla"
-              shuffleDirection="right"
-              duration={0.5}
-              animationMode="evenodd"
-              shuffleTimes={3}
-              ease="power3.out"
-              stagger={0.03}
-              threshold={0.1}
-              triggerOnce={false}
-              triggerOnHover={true}
-              respectReducedMotion={true}
-              loop={false}
-              loopDelay={0}
-              className="inline-block"
-              tag="span"
-            />
-            <Shuffle
-              text="Bhargava"
-              shuffleDirection="right"
-              duration={0.5}
-              animationMode="evenodd"
-              shuffleTimes={3}
-              ease="power3.out"
-              stagger={0.03}
-              threshold={0.1}
-              triggerOnce={false}
-              triggerOnHover={true}
-              respectReducedMotion={true}
-              loop={false}
-              loopDelay={0}
-              className="inline-block"
-              tag="span"
-            />
-            <Shuffle
-              text="Teja"
-              shuffleDirection="right"
-              duration={0.5}
-              animationMode="evenodd"
-              shuffleTimes={3}
-              ease="power3.out"
-              stagger={0.03}
-              threshold={0.1}
-              triggerOnce={false}
-              triggerOnHover={true}
-              respectReducedMotion={true}
-              loop={false}
-              loopDelay={0}
-              className="inline-block"
-              tag="span"
-            />
-          </h1>
-          <div className="text-3xl lg:text-5xl font-black mb-8 leading-tight tracking-tight min-h-[60px] h-auto flex flex-wrap">
-            <TypeAnimation
-              sequence={[
-                'AI & ML Engineer',
-                2000,
-                'Full-Stack Developer',
-                2000,
-                'Software Developer',
-                2000,
-                'Data Analyst',
-                2000,
-                'LLM Engineer',
-                2000
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary break-words whitespace-normal"
-            />
-          </div>
-          
-          <div className="glass-panel bg-[#0c1015]/80 backdrop-blur-xl p-6 lg:p-8 rounded-[24px] border border-white/10 mb-8 max-w-full w-full break-words text-left relative overflow-hidden group shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
-            {/* Subtle gradient glow */}
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-            
-            <div className="relative z-10 flex flex-wrap gap-3 md:gap-4 items-center text-gray-300 font-mono text-xs md:text-sm mb-6">
-              <span className="flex items-center gap-2 border border-white/5 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(97,220,163,0.8)]"></span>
-                58+ GitHub Repositories
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-titanium">
+              <span>
+                <strong className="text-pearl font-semibold">58+</strong> GitHub Repos
               </span>
-              <span className="flex items-center gap-2 border border-white/5 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(97,220,163,0.8)]"></span>
-                Hackathon Competitor
+              <span>
+                <strong className="text-pearl font-semibold">8.86</strong> CGPA
               </span>
-              <span className="flex items-center gap-2 border border-white/5 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(97,220,163,0.8)]"></span>
-                AI/ML Developer
+              <span>
+                <strong className="text-neural-mint font-semibold">2nd Runner-Up</strong> T-Hub AI Hackathon
               </span>
             </div>
-            
-            <p className="relative z-10 text-lg lg:text-xl text-gray-300 leading-relaxed font-light">
-              Engineering <span className="font-semibold text-white">intelligent solutions</span> from complex data. 
-              Specializing in <span className="text-primary font-medium">Machine Learning</span>, <span className="text-primary font-medium">Deep Learning</span>, and <span className="text-primary font-medium">LLM Architecture</span> to build robust, scalable systems that drive real-world impact.
-            </p>
-          </div>
-          
-          <div className="flex flex-wrap gap-4 mb-8">
-            <a href="#projects" className="bg-primary text-background px-8 py-3 rounded-full font-bold hover:shadow-[0_0_20px_rgba(97,220,163,0.4)] transition-all text-center">
-              View Work
-            </a>
-            <a href="#contact" className="glass-panel px-8 py-3 rounded-full font-bold hover:bg-white/10 transition-all text-center">
-              Contact Me
-            </a>
-            <a 
-              href="/Bhargava%20Teja-resume.pdf" 
-              download 
-              className="flex items-center gap-2 glass-panel border border-primary/40 text-primary px-8 py-3 rounded-full font-bold hover:bg-primary/10 hover:shadow-[0_0_15px_rgba(97,220,163,0.2)] transition-all text-center"
-            >
-              <Download size={20} /> Download Resume
-            </a>
-          </div>
 
-          <div className="flex flex-wrap gap-4 lg:gap-6 text-gray-400">
-            <a href="https://github.com/bhargavatejagolla" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors p-3 glass-panel rounded-full flex items-center justify-center"><FaGithub size={24} /></a>
-            <a href="https://linkedin.com/in/golla-bhargava-teja" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors p-3 glass-panel rounded-full flex items-center justify-center"><FaLinkedin size={24} /></a>
-            <a href="https://www.codechef.com/users/bhargavatejago" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors p-3 glass-panel rounded-full flex items-center justify-center"><SiCodechef size={24} /></a>
-            <a href="mailto:bhargavatejagolla@gmail.com" className="hover:text-primary transition-colors p-3 glass-panel rounded-full flex items-center justify-center"><Mail size={24} /></a>
-          </div>
+            <div className="flex items-center gap-2.5">
+              {[
+                { href: PROFILE.github, label: 'GitHub', icon: FaGithub },
+                { href: PROFILE.linkedin, label: 'LinkedIn', icon: FaLinkedin },
+                { href: PROFILE.codechef, label: 'CodeChef', icon: SiCodechef },
+                { href: `mailto:${PROFILE.email}`, label: 'Email', icon: Mail },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.label === 'Email' ? undefined : '_blank'}
+                    rel={item.label === 'Email' ? undefined : 'noreferrer'}
+                    aria-label={item.label}
+                    onPointerEnter={() => setHoverMood('smile')}
+                    onPointerLeave={() => setHoverMood(null)}
+                    className="p-2.5 rounded-full glass-smoked text-titanium hover:text-pearl hover:border-optical-blue/50 transition-all"
+                  >
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
 
-        {/* Profile Image */}
+        {/* Right Living Character Stage */}
         <motion.div
-          initial={{ opacity: 0, x: 40, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-1 flex justify-center lg:justify-end mt-12 lg:mt-0 w-full"
+          initial={{ opacity: 0, scale: 0.94, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="order-2 flex items-center justify-center"
         >
-          <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full p-2 glass-panel overflow-hidden border-2 border-primary/50 shadow-[0_0_30px_rgba(97,220,163,0.2)] hover:shadow-[0_0_45px_rgba(97,220,163,0.35)] transition-shadow duration-500 flex-shrink-0">
-            <img 
-              src="/bt.jpeg" 
-              alt="Bhargava Teja Golla" 
-              className="w-full h-full object-cover rounded-full"
-              onError={(e) => {
-                e.target.onerror = null; 
-                e.target.src = 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&auto=format&fit=crop';
-              }}
-            />
-            <div className="absolute bottom-4 right-4 bg-background px-4 py-1 rounded-full border border-primary text-primary text-sm font-mono font-bold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              Builder
-            </div>
-          </div>
+          <LivingCharacter
+            activeState={characterState}
+            pointerRef={pointerRef}
+            onManualState={(id) => {
+              setManualMood(id);
+              clearTimeout(idleTimerRef.current);
+              idleTimerRef.current = setTimeout(() => setManualMood(null), 5000);
+            }}
+          />
         </motion.div>
-      </motion.div>
+      </div>
 
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-10 text-gray-500"
+      {/* Subtle Scroll Cue */}
+      <motion.a
+        href="#projects"
+        aria-label="Scroll to interactive project worlds"
+        animate={{ y: [0, 6, 0] }}
+        transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
+        className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-[0.2em] text-titanium/70 hover:text-pearl transition-colors"
       >
-        <ChevronDown size={32} />
-      </motion.div>
+        <span>Scroll to refract</span>
+        <ChevronDown size={16} />
+      </motion.a>
+
+      {/* Subtle seamless dissolve (no opaque black wall!) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 z-[5] bg-gradient-to-t from-[#04060b]/80 to-transparent"
+      />
     </section>
   );
 }

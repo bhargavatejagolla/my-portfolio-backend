@@ -1,123 +1,83 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, School } from 'lucide-react';
-import PixelTransition from './PixelTransition';
-import BorderGlow from './BorderGlow';
+import { EDUCATION } from '../data/portfolioData';
+import IridescentCard from './IridescentCard';
+import KineticHeading, { KineticEyebrow } from './KineticText';
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-6 max-w-5xl mx-auto border-t border-white/5">
-      <div className="text-center mb-16">
-        <h2 className="section-title text-4xl mb-4">Education <span className="text-primary">& Timeline</span></h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
-      </div>
+    <section id="education" className="relative py-24 px-6 xl:pr-12 scroll-mt-24 border-t border-white/[0.06]">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <KineticEyebrow className="text-neural-mint mb-3">
+            07 / Academic Foundation
+          </KineticEyebrow>
+          <KineticHeading className="section-title text-3xl sm:text-4xl text-pearl">
+            Education
+          </KineticHeading>
+        </div>
 
-      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        {/* B.Tech */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full"
-        >
-        <BorderGlow
-          edgeSensitivity={30}
-          glowColor="150 70 60"
-          backgroundColor="transparent"
-          borderRadius={15}
-          glowRadius={30}
-          glowIntensity={1}
-          coneSpread={30}
-          animated={false}
-          colors={['#61dca3', '#2b4539', '#61b3dc']}
-          className="w-full h-full"
-        >
-          <PixelTransition
-            gridSize={12}
-            pixelColor="#61dca3"
-            animationStepDuration={0.4}
-            aspectRatio="80%"
-            className="w-full h-full glass-panel"
-            firstContent={
-              <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center bg-[#0d1110]">
-                <GraduationCap size={64} className="text-primary mb-6" />
-                <h3 className="text-3xl font-bold mb-2">B.Tech in CS</h3>
-                <p className="text-primary font-mono text-lg">2024 - 2028</p>
-                <div className="mt-6 text-sm text-gray-400 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                  Press to decode
-                </div>
-              </div>
-            }
-            secondContent={
-              <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center bg-[#0d1110]">
-                <h4 className="text-xl font-bold mb-2 text-white">CMR College of Engineering & Technology</h4>
-                <p className="text-gray-300 mb-4">Hyderabad, India</p>
-                <div className="px-4 py-2 bg-primary/20 border border-primary/50 rounded-full text-primary font-bold text-xl mb-6">
-                  CGPA: 8.86
-                </div>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  Focus areas: Artificial Intelligence, Machine Learning, Data Science, DSA
-                </p>
-              </div>
-            }
-          />
-        </BorderGlow>
-        </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {EDUCATION.map((edu, idx) => {
+            const Icon = idx === 0 ? GraduationCap : School;
+            return (
+              <motion.div
+                key={edu.degree}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
+                <IridescentCard className="p-8 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center border border-white/10"
+                        style={{ backgroundColor: `${edu.accent}18`, color: edu.accent }}
+                      >
+                        <Icon size={24} />
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-titanium">
+                        {edu.period}
+                      </span>
+                    </div>
 
-        {/* Intermediate */}
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full"
-        >
-        <BorderGlow
-          edgeSensitivity={30}
-          glowColor="200 70 60"
-          backgroundColor="transparent"
-          borderRadius={15}
-          glowRadius={30}
-          glowIntensity={1}
-          coneSpread={30}
-          animated={false}
-          colors={['#61b3dc', '#1e3a8a', '#c084fc']}
-          className="w-full h-full"
-        >
-          <PixelTransition
-            gridSize={12}
-            pixelColor="#61b3dc"
-            animationStepDuration={0.4}
-            aspectRatio="80%"
-            className="w-full h-full glass-panel"
-            firstContent={
-              <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center bg-[#0c1015]">
-                <School size={64} className="text-secondary mb-6" />
-                <h3 className="text-3xl font-bold mb-2">Intermediate</h3>
-                <p className="text-secondary font-mono text-lg">2022 - 2024</p>
-                <div className="mt-6 text-sm text-gray-400 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                  Press to decode
-                </div>
-              </div>
-            }
-            secondContent={
-              <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center bg-[#0c1015]">
-                <h4 className="text-xl font-bold mb-2 text-white">Vijetha Junior College</h4>
-                <p className="text-gray-300 mb-4">Hyderabad, India</p>
-                <div className="px-4 py-2 bg-secondary/20 border border-secondary/50 rounded-full text-secondary font-bold text-xl mb-6">
-                  Percentage: 97%
-                </div>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  MPC (Mathematics, Physics, Chemistry)
-                </p>
-              </div>
-            }
-          />
-        </BorderGlow>
-        </motion.div>
+                    <h3 className="text-2xl font-bold text-pearl mb-1">{edu.degree}</h3>
+                    <p className="text-sm font-medium text-optical-blue">{edu.institution}</p>
+                    <p className="text-xs font-mono text-titanium mt-0.5 mb-5">{edu.location}</p>
+                    <p className="text-sm text-pearl/75 leading-relaxed mb-6">{edu.focus}</p>
+                  </div>
+
+                  <div className="pt-5 border-t border-white/[0.08] space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono uppercase tracking-[0.16em] text-titanium">
+                        {edu.scoreLabel}
+                      </span>
+                      <span className="text-3xl font-extrabold tabular-nums" style={{ color: edu.accent }}>
+                        {edu.score}
+                      </span>
+                    </div>
+                    {/* Animated score fill gauge */}
+                    <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
+                      <motion.div
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: idx === 0 ? 0.886 : 0.97 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 1.05, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                        style={{
+                          background: `linear-gradient(90deg, ${edu.accent}88, ${edu.accent})`,
+                          boxShadow: `0 0 14px ${edu.accent}80`,
+                        }}
+                        className="h-full w-full origin-left rounded-full"
+                      />
+                    </div>
+                  </div>
+                </IridescentCard>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

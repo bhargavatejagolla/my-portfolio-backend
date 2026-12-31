@@ -4,9 +4,9 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Projects from './components/Projects';
 import About from './components/About';
 import Skills from './components/Skills';
-import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Certificates from './components/Certificates';
 import Education from './components/Education';
@@ -14,15 +14,19 @@ import Contact from './components/Contact';
 import CommandPalette from './components/CommandPalette';
 import SectionRail from './components/SectionRail';
 import ScreenLoader from './components/ScreenLoader';
-import Cursor from './components/Cursor';
+import AmbientRefractField from './components/AmbientRefractField';
+import VelocityMarquee from './components/VelocityMarquee';
+import OpticalCursor from './components/OpticalCursor';
+import { PROFILE } from './data/portfolioData';
+import SignatureFooter from './components/SignatureFooter';
 
-function App() {
+export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
-    damping: 28,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -42,7 +46,7 @@ function App() {
     if (reduced) return undefined;
 
     const lenis = new Lenis({
-      duration: 0.85,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -61,54 +65,40 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen text-white font-sans selection:bg-primary/30">
+    <div className="min-h-screen bg-obsidian text-pearl selection:bg-optical-blue/30 selection:text-pearl relative">
+      {/* Living GLSL Optical Caustics Field behind EVERY glass panel! */}
+      <AmbientRefractField />
+      <div className="cinema-film-grain" aria-hidden="true" />
+      <OpticalCursor />
       <ScreenLoader />
-      <Cursor />
 
-      {/* Top Scroll Progress Bar */}
+      {/* Optical Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-primary origin-left z-50 pointer-events-none shadow-[0_0_12px_rgba(97,220,163,0.6)]"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-optical-blue via-pearl to-neural-mint origin-left z-[60] pointer-events-none"
       />
 
       <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <SectionRail />
 
-      <Hero />
+      <main className="relative z-10">
+        <Hero />
 
-      <div className="relative z-10 bg-background/98 border-t border-white/5 shadow-[0_-20px_50px_rgba(0,0,0,0.8)]">
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certificates />
-        <Education />
-        <Contact />
+        {/* Transparent so the living GLSL optical caustics refract through every glass card */}
+        <div className="relative z-10">
+          <VelocityMarquee />
+          <Projects />
+          <About />
+          <Skills />
+          <Experience />
+          <Certificates />
+          <Education />
+          <Contact />
+        </div>
+      </main>
 
-        <footer className="border-t border-white/5 py-8 px-6 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-400">
-          <p>
-            © {new Date().getFullYear()} <span className="text-white font-semibold">Golla Bhargava Teja</span> · Engineered with React, WebGL2 &amp; Motion
-          </p>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 border border-white/10 hover:border-secondary/50 hover:text-secondary transition-all"
-            >
-              ⌘K Palette
-            </button>
-            <a
-              href="#hero"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 hover:text-primary transition-all"
-            >
-              Back to Top <ArrowUp size={14} />
-            </a>
-          </div>
-        </footer>
-      </div>
+      <SignatureFooter onOpenCommandPalette={() => setPaletteOpen(true)} />
     </div>
   );
 }
-
-export default App;

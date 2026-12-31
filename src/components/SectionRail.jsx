@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
 const SECTIONS = [
-  { id: 'hero', label: 'Home' },
+  { id: 'hero', label: 'Studio' },
+  { id: 'projects', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'education', label: 'Education' },
+  { id: 'experience', label: 'Journey' },
+  { id: 'certificates', label: 'Creds' },
+  { id: 'education', label: 'Edu' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -37,7 +37,7 @@ export default function SectionRail() {
   return (
     <aside
       aria-label="Section progress navigation"
-      className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-3"
+      className="fixed right-3 xl:right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-2.5"
     >
       {SECTIONS.map((sec) => {
         const isActive = active === sec.id;
@@ -46,22 +46,18 @@ export default function SectionRail() {
             key={sec.id}
             href={`#${sec.id}`}
             aria-label={`Jump to ${sec.label}`}
-            className="group flex items-center gap-2.5 py-0.5"
+            className="group flex items-center gap-2 py-0.5"
           >
             <span
-              className={`text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/80 border border-white/10 backdrop-blur-md transition-all duration-200 ${
-                isActive
-                  ? 'opacity-100 text-primary translate-x-0'
-                  : 'opacity-0 translate-x-2 text-gray-300 group-hover:opacity-100 group-hover:translate-x-0'
-              }`}
+              className="pointer-events-none text-[10px] font-mono px-2 py-0.5 rounded-full glass-smoked text-pearl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
             >
               {sec.label}
             </span>
             <span
               className={`block rounded-full transition-all duration-300 ${
                 isActive
-                  ? 'w-2.5 h-2.5 bg-primary shadow-[0_0_10px_rgba(97,220,163,0.9)]'
-                  : 'w-1.5 h-1.5 bg-white/25 group-hover:bg-white/70'
+                  ? 'w-2 h-2 bg-neural-mint shadow-[0_0_10px_rgba(97,220,163,0.9)]'
+                  : 'w-1.5 h-1.5 bg-white/20 group-hover:bg-optical-blue'
               }`}
             />
           </a>
