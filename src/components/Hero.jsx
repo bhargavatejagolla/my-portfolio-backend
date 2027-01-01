@@ -58,9 +58,11 @@ export default function Hero() {
 
       if (Math.abs(dx) < 0.16 && Math.abs(dy) < 0.2) {
         setGazeMood('center');
-      } else if (dy > 0.36 && dx < 0.25) {
+      } else if (dy > 0.34 && dx > -0.15) {
+        setGazeMood('up');
+      } else if (dy > 0.34 && dx <= -0.15) {
         setGazeMood('think');
-      } else if (dy < -0.36 && Math.abs(dx) < 0.45) {
+      } else if (dy < -0.34 && Math.abs(dx) < 0.45) {
         setGazeMood('down');
       } else if (dx < 0) {
         setGazeMood('left');
