@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const STATES = [
   { id: 'center', src: '/character/real-center.png', label: 'Looking at you' },
-  { id: 'blink', src: '/character/real-blink.png', label: 'Live' },
+  { id: 'blink', src: '/character/real-blink.png', label: 'Looking at you' },
   { id: 'wave', src: '/character/real-wave.png', label: 'Hey there!' },
   { id: 'left', src: '/character/real-left.png', label: 'Looking left' },
   { id: 'right', src: '/character/real-right.png', label: 'Looking right' },
@@ -14,21 +14,28 @@ const STATES = [
 ];
 
 /**
- * Lifelike 9-Pose Photorealistic Face & Body Animation Engine
- * - Real natural closed-eyelid human blinking at organic irregular intervals
- * - Friendly open-hand greeting wave on arrival & on click/tap
- * - Full 2D cursor gaze tracking (left / right / up / down / curious / smile / center)
- * - Continuous subtle breathing, shoulder weight shift & cursor-synced rim lighting
+ * Zero-Flicker Photorealistic Living Portrait Engine
+ * - Uses an ALWAYS-SOLID previous-pose backing layer + incoming-pose fade-in on top,
+ *   making mid-transition ghosting/disappearing mathematically IMPOSSIBLE!
+ * - Pre-decodes every pose into GPU memory via img.decode() on mount (zero blank flash).
+ * - Smooth organic human eye blinking, arrival wave greeting, click-to-wave,
+ *   living chest breathing, and cursor-synced rim lighting.
  */
 export default function LivingCharacter({
   activeState = 'center',
   pointerRef,
   onManualState,
 }) {
-  const [loadedMap, setLoadedMap] = useState({});
+  const [ready, setReady] = useState(false);
   const [introMood, setIntroMood] = useState('wave');
   const [isBlinking, setIsBlinking] = useState(false);
   const [wavePulse, setWavePulse] = useState(false);
+
+  // Two-slot solid stack: baseState stays 100% opaque while topState smoothly settles on top!
+  const [layerStack, setLayerStack] = useState({ base: 'center', top: 'center', key: 0 });
+  const prevTargetRef = useRef('center');
+  const settleTimerRef = useRef(null);
+
   const [motionState, setMotionState] = useState({
     rx: 0,
     ry: 0,
@@ -36,28 +43,40 @@ export default function LivingCharacter({
     ty: 0,
     lx: 50,
     ly: 35,
-    vel: 0,
   });
 
-  // 1. Alive welcome body greeting choreography on arrival
+  // 1. Pre-load & GPU-decode all 9 PNGs immediately so pose swaps never flash blank!
+  useEffect(() => {
+    let mounted = true;
+    const promises = STATES.map((s) => {
+      const img = new Image();
+      img.src = s.src;
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    });
+    Promise.all(promises).then(() => {
+      if (mounted) setReady(true);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  // 2. Arrival wave greeting choreography (after loader finishes)
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setIntroMood(null);
       return undefined;
     }
-
-    const t1 = setTimeout(() => setIntroMood('smile'), 1450);
-    const t2 = setTimeout(() => setIntroMood('left'), 2150);
-    const t3 = setTimeout(() => setIntroMood(null), 2950);
+    const t1 = setTimeout(() => setIntroMood('smile'), 2700);
+    const t2 = setTimeout(() => setIntroMood(null), 3600);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
-      clearTimeout(t3);
     };
   }, []);
 
-  // 2. Realistic irregular human eye-blink loop (only when facing center)
+  // 3. Natural periodic human eye-blink (only when resting cleanly at center)
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return undefined;
@@ -65,7 +84,7 @@ export default function LivingCharacter({
     let timer;
     let unblink;
     const scheduleBlink = () => {
-      const waitMs = 2800 + Math.random() * 3200;
+      const waitMs = 3200 + Math.random() * 3400;
       timer = setTimeout(() => {
         setIsBlinking(true);
         unblink = setTimeout(() => {
@@ -81,38 +100,25 @@ export default function LivingCharacter({
     };
   }, []);
 
-  // 3. Cancel intro gracefully when visitor moves pointer toward controls
-  useEffect(() => {
-    const onMove = () => setIntroMood((curr) => (curr === 'wave' ? curr : null));
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
-
-  // 4. Smooth spring 2.5D head/body parallax + dynamic rim light sweep
+  // 4. Smooth spring 2.5D head/torso parallax + cursor-synced optical rim light
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return undefined;
 
     let raf = 0;
     const smooth = { x: 0, y: 0 };
-
     const tick = () => {
       const targetX = pointerRef?.current?.x ?? 0;
       const targetY = pointerRef?.current?.y ?? 0;
-      const dx = targetX - smooth.x;
-      const dy = targetY - smooth.y;
-      smooth.x += dx * 0.095;
-      smooth.y += dy * 0.095;
-      const vel = Math.min(1, Math.hypot(dx, dy) * 8);
-
+      smooth.x += (targetX - smooth.x) * 0.08;
+      smooth.y += (targetY - smooth.y) * 0.08;
       setMotionState({
-        rx: -smooth.y * 6.0,
-        ry: smooth.x * 8.2,
-        tx: smooth.x * 12,
-        ty: smooth.y * 6,
-        lx: 50 + smooth.x * 32,
-        ly: 34 - smooth.y * 24,
-        vel,
+        rx: -smooth.y * 4.5,
+        ry: smooth.x * 6.5,
+        tx: smooth.x * 10,
+        ty: smooth.y * 5,
+        lx: 50 + smooth.x * 28,
+        ly: 34 - smooth.y * 22,
       });
       raf = requestAnimationFrame(tick);
     };
@@ -121,20 +127,40 @@ export default function LivingCharacter({
   }, [pointerRef]);
 
   const baseRequested = wavePulse ? 'wave' : introMood || activeState;
-  const shouldBlink = isBlinking && baseRequested === 'center' && loadedMap.blink;
-  const requestedState = shouldBlink ? 'blink' : baseRequested;
-  const effectiveState = loadedMap[requestedState] ? requestedState : 'center';
+  const shouldBlink = isBlinking && baseRequested === 'center' && ready;
+  const targetState = shouldBlink ? 'blink' : baseRequested;
 
+  // Promote new target onto solid top layer without EVER dipping total opacity below 100%!
+  useEffect(() => {
+    if (targetState === prevTargetRef.current) return;
+    const previous = prevTargetRef.current;
+    prevTargetRef.current = targetState;
+
+    // Never leave old pose as "blink" underneath something else
+    const safeBase = previous === 'blink' ? 'center' : previous;
+    setLayerStack((prev) => ({ base: safeBase, top: targetState, key: prev.key + 1 }));
+
+    clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = setTimeout(() => {
+      setLayerStack((prev) => ({ ...prev, base: targetState }));
+    }, targetState === 'blink' ? 80 : 180);
+
+    return () => clearTimeout(settleTimerRef.current);
+  }, [targetState]);
+
+  const getSrc = (id) => STATES.find((s) => s.id === id)?.src || STATES[0].src;
   const currentLabel =
-    effectiveState === 'blink'
+    targetState === 'blink'
       ? 'Looking at you'
-      : STATES.find((s) => s.id === effectiveState)?.label || 'Looking at you';
+      : STATES.find((s) => s.id === targetState)?.label || 'Looking at you';
 
   const triggerWave = () => {
     setIntroMood(null);
     setWavePulse(true);
-    setTimeout(() => setWavePulse(false), 1600);
+    setTimeout(() => setWavePulse(false), 1650);
   };
+
+  const isWave = targetState === 'wave';
 
   return (
     <div className="relative flex flex-col items-center justify-center select-none w-full">
@@ -142,18 +168,18 @@ export default function LivingCharacter({
       <div
         aria-hidden="true"
         style={{
-          background: `radial-gradient(circle at ${motionState.lx.toFixed(1)}% ${motionState.ly.toFixed(1)}%, rgba(91,164,230,${(0.3 + motionState.vel * 0.16).toFixed(2)}), rgba(19,32,59,0.22) 45%, transparent 72%)`,
+          background: `radial-gradient(circle at ${motionState.lx.toFixed(1)}% ${motionState.ly.toFixed(1)}%, rgba(91,164,230,0.28), rgba(19,32,59,0.22) 45%, transparent 72%)`,
         }}
         className="pointer-events-none absolute w-[88%] aspect-square rounded-full blur-2xl"
       />
-      {/* Reaction mood glow */}
+      {/* Mood glow */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute w-[68%] aspect-square rounded-full transition-opacity duration-500 blur-3xl ${
-          effectiveState === 'smile' || effectiveState === 'wave'
-            ? 'bg-[radial-gradient(circle,rgba(97,220,163,0.26),transparent_68%)] opacity-100'
-            : effectiveState === 'think'
-              ? 'bg-[radial-gradient(circle,rgba(91,164,230,0.32),transparent_68%)] opacity-100'
+          targetState === 'smile' || isWave
+            ? 'bg-[radial-gradient(circle,rgba(97,220,163,0.24),transparent_68%)] opacity-100'
+            : targetState === 'think'
+              ? 'bg-[radial-gradient(circle,rgba(91,164,230,0.28),transparent_68%)] opacity-100'
               : 'opacity-0'
         }`}
       />
@@ -175,63 +201,64 @@ export default function LivingCharacter({
       >
         <motion.div
           animate={
-            effectiveState === 'wave'
-              ? { y: [0, -8, -4, -7, 0], rotateZ: [0, 1.4, -1.2, 1.2, 0], scale: [1, 1.014, 1.01, 1.014, 1] }
-              : { y: [0, -6, 0], rotateZ: [-0.4, 0.4, -0.4], scale: [1, 1.01, 1] }
+            isWave
+              ? { y: [0, -6, -3, -5, 0], rotateZ: [0, 1.1, -0.9, 0.9, 0] }
+              : { y: [0, -5, 0], rotateZ: [-0.3, 0.3, -0.3] }
           }
           transition={
-            effectiveState === 'wave'
-              ? { duration: 1.5, ease: 'easeInOut' }
-              : { duration: 5.8, repeat: Infinity, ease: 'easeInOut' }
+            isWave
+              ? { duration: 1.4, ease: 'easeInOut' }
+              : { duration: 6.0, repeat: Infinity, ease: 'easeInOut' }
           }
           style={{
             transform: `translate3d(${motionState.tx}px, ${motionState.ty}px, 0) rotateX(${motionState.rx}deg) rotateY(${motionState.ry}deg)`,
           }}
           className="relative w-full h-full will-change-transform"
         >
-          <div className="relative w-full h-full">
-            {STATES.map((state) => {
-              const isVisible = state.id === effectiveState;
-              const isInstant = state.id === 'blink' || effectiveState === 'blink';
-              return (
-                <img
-                  key={state.id}
-                  src={state.src}
-                  alt={
-                    isVisible
-                      ? `Photorealistic studio portrait of Golla Bhargava Teja — ${currentLabel}`
-                      : ''
-                  }
-                  aria-hidden={!isVisible}
-                  loading="eager"
-                  decoding="async"
-                  onLoad={() =>
-                    setLoadedMap((prev) =>
-                      prev[state.id] ? prev : { ...prev, [state.id]: true }
-                    )
-                  }
-                  style={{
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible || isInstant ? 'scale(1)' : 'scale(1.014)',
-                    transition: isInstant
-                      ? 'opacity 60ms linear'
-                      : 'opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                  className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_26px_54px_rgba(0,0,0,0.72)]"
-                  draggable={false}
-                />
-              );
-            })}
-          </div>
+          {/* ALWAYS-100%-OPAQUE base layer: mathematically prevents any fade dip or disappearing! */}
+          <img
+            src={getSrc(layerStack.base)}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none drop-shadow-[0_26px_54px_rgba(0,0,0,0.72)]"
+            draggable={false}
+          />
+
+          {/* Top incoming layer fades in cleanly over the solid base layer */}
+          {layerStack.top !== layerStack.base && (
+            <motion.img
+              key={layerStack.key}
+              src={getSrc(layerStack.top)}
+              alt={`Photorealistic studio portrait of Golla Bhargava Teja — ${currentLabel}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: layerStack.top === 'blink' ? 0.055 : 0.16,
+                ease: 'easeOut',
+              }}
+              className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none"
+              draggable={false}
+            />
+          )}
+
+          {/* Accessible label holder when layers are settled */}
+          {layerStack.top === layerStack.base && (
+            <img
+              src={getSrc(layerStack.top)}
+              alt={`Photorealistic studio portrait of Golla Bhargava Teja — ${currentLabel}`}
+              className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none"
+              draggable={false}
+            />
+          )}
         </motion.div>
       </div>
 
-      {/* Sleek Smoked-Glass Live Gaze Telemetry & Quick Interactive Controls */}
+      {/* Sleek Smoked-Glass Live Gaze Telemetry & Interactive Controls */}
       <div className="relative z-20 -mt-3 flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full glass-smoked">
         <span className="inline-flex items-center gap-1.5 pr-2 border-r border-white/10 text-[10px] font-mono text-pearl/90 uppercase tracking-[0.12em]">
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              effectiveState === 'smile' || effectiveState === 'wave'
+              targetState === 'smile' || isWave
                 ? 'bg-neural-mint shadow-[0_0_8px_rgba(97,220,163,0.9)]'
                 : 'bg-optical-blue shadow-[0_0_8px_rgba(91,164,230,0.9)]'
             }`}
@@ -259,7 +286,7 @@ export default function LivingCharacter({
               }
             }}
             className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition-colors ${
-              effectiveState === btn.id
+              targetState === btn.id
                 ? 'bg-white/15 text-pearl'
                 : 'text-titanium hover:text-pearl'
             }`}

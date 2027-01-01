@@ -37,6 +37,8 @@ export default function Hero() {
   const pointerRef = useRef({ x: 0, y: 0 });
   const scrollProgressRef = useRef(0);
   const idleTimerRef = useRef(null);
+  const gazeDebounceRef = useRef(null);
+  const pendingGazeRef = useRef('center');
 
   const [hoverMood, setHoverMood] = useState(null);
   const [gazeMood, setGazeMood] = useState('center');
@@ -50,28 +52,38 @@ export default function Hero() {
 
       setManualMood(null);
 
-      // True 2D cursor gaze tracking relative to portrait center (right-center on desktop)
+      // True 2D cursor gaze tracking with generous deadzone + debounce (eliminates jitter thrashing!)
       const cx = window.innerWidth >= 1024 ? 0.42 : 0;
       const cy = 0.05;
       const dx = nx - cx;
       const dy = ny - cy;
 
-      if (Math.abs(dx) < 0.16 && Math.abs(dy) < 0.2) {
-        setGazeMood('center');
-      } else if (dy > 0.34 && dx > -0.15) {
-        setGazeMood('up');
-      } else if (dy > 0.34 && dx <= -0.15) {
-        setGazeMood('think');
-      } else if (dy < -0.34 && Math.abs(dx) < 0.45) {
-        setGazeMood('down');
+      let next = 'center';
+      if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.24) {
+        next = 'center';
+      } else if (dy > 0.36 && dx > -0.15) {
+        next = 'up';
+      } else if (dy > 0.36 && dx <= -0.15) {
+        next = 'think';
+      } else if (dy < -0.36 && Math.abs(dx) < 0.48) {
+        next = 'down';
       } else if (dx < 0) {
-        setGazeMood('left');
+        next = 'left';
       } else {
-        setGazeMood('right');
+        next = 'right';
+      }
+
+      if (next !== pendingGazeRef.current) {
+        pendingGazeRef.current = next;
+        clearTimeout(gazeDebounceRef.current);
+        gazeDebounceRef.current = setTimeout(() => {
+          setGazeMood(next);
+        }, 95);
       }
 
       clearTimeout(idleTimerRef.current);
       idleTimerRef.current = setTimeout(() => {
+        pendingGazeRef.current = 'center';
         setGazeMood('center');
       }, 4200);
     };
@@ -90,6 +102,7 @@ export default function Hero() {
 
     return () => {
       clearTimeout(idleTimerRef.current);
+      clearTimeout(gazeDebounceRef.current);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
     };
