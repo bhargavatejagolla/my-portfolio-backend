@@ -120,7 +120,7 @@ export default function AmbientRefractField() {
       window.addEventListener('resize', onResize);
       onScroll();
 
-      const clock = new THREE.Clock();
+      const startTime = performance.now();
       const tintColor = new THREE.Color();
 
       const animate = () => {
@@ -134,8 +134,7 @@ export default function AmbientRefractField() {
         container.style.opacity = fade.toFixed(3);
         if (fade <= 0.005) return;
 
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const t = clock.elapsedTime;
+        const t = (performance.now() - startTime) * 0.001;
 
         smoothPtr.x += (targetPtr.x - smoothPtr.x) * 0.06;
         smoothPtr.y += (targetPtr.y - smoothPtr.y) * 0.06;

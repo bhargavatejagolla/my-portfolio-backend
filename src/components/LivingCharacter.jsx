@@ -253,9 +253,9 @@ export default function LivingCharacter({
         </motion.div>
       </div>
 
-      {/* Sleek Smoked-Glass Live Gaze Telemetry & Interactive Controls */}
-      <div className="relative z-20 -mt-3 flex flex-wrap items-center justify-center gap-1.5 px-3 py-1.5 rounded-full glass-smoked">
-        <span className="inline-flex items-center gap-1.5 pr-2 border-r border-white/10 text-[10px] font-mono text-pearl/90 uppercase tracking-[0.12em]">
+      {/* Sleek Smoked-Glass Live Gaze Telemetry & Interactive Controls (clean on mobile + desktop!) */}
+      <div className="relative z-20 -mt-2 w-full max-w-[360px] sm:max-w-none sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-2xl sm:rounded-full glass-smoked">
+        <span className="inline-flex items-center gap-1.5 sm:pr-2 sm:border-r sm:border-white/10 text-[10px] font-mono text-pearl/90 uppercase tracking-[0.12em]">
           <span
             className={`w-1.5 h-1.5 rounded-full ${
               targetState === 'smile' || isWave
@@ -265,35 +265,37 @@ export default function LivingCharacter({
           />
           {currentLabel}
         </span>
-        {[
-          { id: 'wave', title: 'Wave', action: triggerWave },
-          { id: 'center', title: 'Center' },
-          { id: 'left', title: 'Left' },
-          { id: 'right', title: 'Right' },
-          { id: 'up', title: 'Up' },
-          { id: 'smile', title: 'Smile' },
-        ].map((btn) => (
-          <button
-            key={btn.id}
-            type="button"
-            onClick={() => {
-              if (btn.action) {
-                btn.action();
-              } else {
-                setIntroMood(null);
-                setWavePulse(false);
-                onManualState?.(btn.id);
-              }
-            }}
-            className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition-colors ${
-              targetState === btn.id
-                ? 'bg-white/15 text-pearl'
-                : 'text-titanium hover:text-pearl'
-            }`}
-          >
-            {btn.title}
-          </button>
-        ))}
+        <div className="flex items-center justify-center gap-0.5 sm:gap-1 flex-nowrap overflow-x-auto max-w-full">
+          {[
+            { id: 'wave', title: 'Wave', action: triggerWave },
+            { id: 'center', title: 'Center' },
+            { id: 'left', title: 'Left' },
+            { id: 'right', title: 'Right' },
+            { id: 'up', title: 'Up' },
+            { id: 'smile', title: 'Smile' },
+          ].map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              onClick={() => {
+                if (btn.action) {
+                  btn.action();
+                } else {
+                  setIntroMood(null);
+                  setWavePulse(false);
+                  onManualState?.(btn.id);
+                }
+              }}
+              className={`px-2 py-1 sm:py-0.5 rounded-full text-[10px] font-mono whitespace-nowrap transition-colors ${
+                targetState === btn.id
+                  ? 'bg-white/15 text-pearl'
+                  : 'text-titanium hover:text-pearl'
+              }`}
+            >
+              {btn.title}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

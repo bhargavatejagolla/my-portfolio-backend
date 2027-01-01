@@ -162,10 +162,10 @@ export default function LocalPulse3D({ issues = [], selectedId = 'LP-104' }) {
       const ro = new ResizeObserver(onResize);
       ro.observe(container);
 
-      const clock = new THREE.Clock();
+      const startTime = performance.now();
       const animate = () => {
         rafId = requestAnimationFrame(animate);
-        const t = clock.elapsedTime;
+        const t = (performance.now() - startTime) * 0.001;
 
         const currentIssues = issuesRef.current || [];
         Object.entries(beaconObjs).forEach(([id, obj], i) => {

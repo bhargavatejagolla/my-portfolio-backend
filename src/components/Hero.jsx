@@ -114,7 +114,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative isolate min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-center overflow-hidden bg-obsidian pt-24 pb-16 px-6 z-20"
+      className="relative isolate min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-center overflow-hidden bg-obsidian pt-24 pb-12 sm:pb-16 px-5 sm:px-6 z-20"
     >
       {/* Environmental Obsidian → Midnight Navy Studio Light (seamless fade into global dark field!) */}
       <div
@@ -164,7 +164,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-extrabold text-pearl text-[2.75rem] sm:text-6xl xl:text-[4.85rem] leading-[0.98] tracking-[-0.04em] mb-5 sm:mb-6"
+            className="font-display font-extrabold text-pearl text-[2.35rem] sm:text-6xl xl:text-[4.85rem] leading-[1.0] tracking-[-0.04em] mb-4 sm:mb-6"
           >
             Engineering
             <br />

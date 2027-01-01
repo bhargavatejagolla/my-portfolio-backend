@@ -259,14 +259,17 @@ export default function LaminarCity3D({ activeCamId = 'cam-1' }) {
         }, 1200);
       });
 
-      const clock = new THREE.Clock();
+      const startTime = performance.now();
+      let lastTime = startTime;
       const tmpPos = new THREE.Vector3();
       const tmpTgt = new THREE.Vector3();
 
       const animate = () => {
         rafId = requestAnimationFrame(animate);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const t = clock.elapsedTime;
+        const now = performance.now();
+        const dt = Math.min((now - lastTime) * 0.001, 0.05);
+        lastTime = now;
+        const t = (now - startTime) * 0.001;
 
         // Animate traffic
         cars.forEach((c) => {

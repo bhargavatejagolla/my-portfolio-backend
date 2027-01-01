@@ -104,7 +104,7 @@ export default function SignatureFooter({ onOpenCommandPalette }) {
           {/* Base Sculpted Architectural Wordmark */}
           <div
             aria-label="Golla Bhargava Teja"
-            className="font-display font-black uppercase tracking-[-0.045em] text-[clamp(2.35rem,8.3vw,9.2rem)] whitespace-nowrap text-transparent bg-clip-text"
+            className="font-display font-black uppercase tracking-[-0.045em] text-[clamp(1.65rem,7.8vw,9.2rem)] whitespace-nowrap text-transparent bg-clip-text"
             style={{
               backgroundImage:
                 'linear-gradient(180deg, rgba(243,245,248,0.96) 0%, rgba(154,167,184,0.52) 56%, rgba(12,20,38,0.18) 100%)',
@@ -116,7 +116,7 @@ export default function SignatureFooter({ onOpenCommandPalette }) {
           {/* Interactive Pointer-Tracked Optical Spotlight Overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 font-display font-black uppercase tracking-[-0.045em] text-[clamp(2.35rem,8.3vw,9.2rem)] whitespace-nowrap text-transparent bg-clip-text"
+            className="pointer-events-none absolute inset-0 font-display font-black uppercase tracking-[-0.045em] text-[clamp(1.65rem,7.8vw,9.2rem)] whitespace-nowrap text-transparent bg-clip-text"
             style={{
               backgroundImage:
                 'radial-gradient(360px circle at var(--fx) var(--fy), rgba(97,220,163,0.95) 0%, rgba(91,164,230,0.85) 35%, transparent 72%)',

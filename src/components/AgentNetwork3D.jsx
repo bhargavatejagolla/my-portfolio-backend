@@ -162,11 +162,14 @@ export default function AgentNetwork3D({ selectedId = 'x402', pulseTrigger = 0 }
       const ro = new ResizeObserver(onResize);
       ro.observe(container);
 
-      const clock = new THREE.Clock();
+      const startTime = performance.now();
+      let lastTime = startTime;
       const animate = () => {
         rafId = requestAnimationFrame(animate);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const t = clock.elapsedTime;
+        const now = performance.now();
+        const dt = Math.min((now - lastTime) * 0.001, 0.05);
+        lastTime = now;
+        const t = (now - startTime) * 0.001;
 
         burstRef.current = Math.max(0, burstRef.current - dt * 1.4);
         const boost = 1 + burstRef.current * 2.8;

@@ -120,12 +120,16 @@ export default function OpticalStudioCanvas({ pointerRef, scrollProgressRef, cla
         if (w >= 1280) {
           assembly.position.set(2.55, -0.14, 0);
           assembly.scale.setScalar(0.92);
+          container.style.opacity = '1';
         } else if (w >= 1024) {
           assembly.position.set(2.15, -0.14, 0);
           assembly.scale.setScalar(0.84);
+          container.style.opacity = '1';
         } else {
-          assembly.position.set(0, -0.5, -1.2);
-          assembly.scale.setScalar(0.72);
+          // On mobile keep rings strictly subtle so Hero copy & CTAs stay 100% razor legible!
+          assembly.position.set(0, -1.95, -2.0);
+          assembly.scale.setScalar(0.68);
+          container.style.opacity = '0.38';
         }
       };
       applyResponsiveOffset(width);
@@ -371,7 +375,7 @@ export default function OpticalStudioCanvas({ pointerRef, scrollProgressRef, cla
       };
       window.addEventListener('resize', onResize);
 
-      const clock = new THREE.Clock();
+      const startTime = performance.now();
       const smooth = { x: 0, y: 0, scroll: 0 };
 
       const animate = () => {
@@ -381,7 +385,7 @@ export default function OpticalStudioCanvas({ pointerRef, scrollProgressRef, cla
         const ts = scrollProgressRef?.current ?? 0;
         if (ts >= 0.96) return;
 
-        const t = clock.getElapsedTime();
+        const t = (performance.now() - startTime) * 0.001;
 
         const tx = pointerRef?.current?.x ?? 0;
         const ty = pointerRef?.current?.y ?? 0;
@@ -429,7 +433,8 @@ export default function OpticalStudioCanvas({ pointerRef, scrollProgressRef, cla
         });
 
         // Smoothly dissolve assembly as visitor leaves the Hero so there's no hard seam
-        const fadeOut = Math.max(0, 1 - smooth.scroll * 1.45);
+        const baseOp = window.innerWidth >= 1024 ? 1 : 0.38;
+        const fadeOut = Math.max(0, baseOp * (1 - smooth.scroll * 1.45));
         container.style.opacity = fadeOut.toFixed(3);
 
         camera.position.x = smooth.x * 0.4;
